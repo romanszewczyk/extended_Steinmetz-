@@ -1,8 +1,10 @@
 """
-Every figure of the analysis, written to figures/ as a paired vector PDF
-and 500 dpi PNG.
+Figures of the analysis, written to figures/ as a paired vector PDF and
+500 dpi PNG (the three figures of the sensitivity runs are drawn by
+permeability_sensitivity.py).
 
   power_loss                  measured losses and the extended fits
+  power_loss_per_volume       the same per unit volume of magnetic material
   effective_conductivity      identified effective conductivity
   local_exponent              local exponent n_eff(f) of both quantities
   curvature_excess            a2 of sigma_eff, and the excess over a2 of P
@@ -24,9 +26,9 @@ import numpy as np                     # noqa: E402
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
-from core_data import CORES, F, T                      # noqa: E402
-from loglog_fit import fit_both                        # noqa: E402
 from paths import CASE, FIGURES                       # noqa: E402
+from core_data import CORES, F, GEOM, T                # noqa: E402
+from loglog_fit import fit_both                        # noqa: E402
 
 FIGDIR = FIGURES
 FIGDIR.mkdir(exist_ok=True)
@@ -67,20 +69,22 @@ R_IN, R_OUT = 15.5, 24.45
 
 
 def save(fig, name):
-    fig.savefig(FIGDIR / f"{name}.pdf")
+    # no creation date in the PDF, so a rebuild gives the same file
+    fig.savefig(FIGDIR / f"{name}.pdf", metadata={"CreationDate": None})
     fig.savefig(FIGDIR / f"{name}.png")
     plt.close(fig)
     print("saved", name)
 
 
-def _fit_panels(qty, ylab, name, ylim=None, legend_loc="lower right"):
+def _fit_panels(qty, ylab, name, ylim=None, legend_loc="lower right",
+                scale=1.0):
     fig, axes = plt.subplots(3, 1, figsize=(W1, 170 * MM), sharex=True,
                              sharey=True)
     fig.subplots_adjust(left=0.145, right=0.965, top=0.965, bottom=0.055,
                         hspace=0.16)
     ff = np.geomspace(F[0], F[-1], 200)
     for ax, core, letter in zip(axes, ORDER, "abc"):
-        M = CORES[core][qty]
+        M = CORES[core][qty] * scale
         for j in range(len(T)):
             _, quad = fit_both(F, M[:, j])
             ax.plot(ff, quad.predict(ff), "-", color=T_COLORS[j], lw=0.9,
@@ -108,6 +112,15 @@ def power_loss():
                 ylim=(6e-5, 4), legend_loc="lower right")
 
 
+def power_loss_per_volume():
+    """Losses divided by the effective volume of magnetic material,
+    effective cross-section times mean magnetic path length."""
+    v_e = GEOM["area_eff_cm2"] * 1e-4 * GEOM["path_len_m"]
+    _fit_panels("P", "$P_{\\mathrm{loss}}/V_{\\mathrm{e}}$ (W/m$^3$)",
+                "power_loss_per_volume", ylim=(6e-5 / v_e, 4 / v_e),
+                legend_loc="lower right", scale=1.0 / v_e)
+
+
 def effective_conductivity():
     _fit_panels("S", "$\\sigma_{\\mathrm{eff}}$ (S/m)",
                 "effective_conductivity",
@@ -129,10 +142,19 @@ def local_exponent():
             ax.fill_between(ff, curves.min(0), curves.max(0),
                             color=C_COLORS[core], alpha=0.18, lw=0)
             ax.plot(ff, mean, "-", color=C_COLORS[core], lw=1.4,
-                    label=C_LABEL[core])
-            ax.plot(ff[::28], mean[::28], C_MARKS[core], color=C_COLORS[core],
-                    ms=3.4, mec="white", mew=0.35)
+                    marker=C_MARKS[core], ms=3.6, mfc="white", mew=0.8,
+                    markevery=[], label=C_LABEL[core])
+            # measured: exponent between neighbouring frequencies, mean and
+            # range over the six temperatures, at the geometric mean frequency
+            e = np.diff(np.log(M), axis=0) / np.diff(np.log(F))[:, None]
+            fm = np.sqrt(F[1:] * F[:-1])
+            ax.errorbar(fm, e.mean(1),
+                        yerr=[e.mean(1) - e.min(1), e.max(1) - e.mean(1)],
+                        fmt=C_MARKS[core], ms=3.6, color=C_COLORS[core],
+                        mfc="white", mew=0.8, elinewidth=0.7, capsize=1.6,
+                        zorder=4)
         ax.set_xscale("log")
+        ax.set_xlim(0.74 * F[0], 1.35 * F[-1])
         ax.grid(True, which="both")
         ax.set_ylabel(f"$n_{{\\mathrm{{eff}}}}$ of ${sym}$")
     axes[-1].set_xlabel("$f$ (Hz)")
@@ -184,8 +206,9 @@ def flux_profile():
     """Radial profile of |B| across the core at 20 kHz and 120 C.
 
     Only the nodes inside the core are drawn: the SaveLine output holds
-    the elemental field of the core body, which is not defined in the
-    surrounding air and is written there as a near-zero placeholder.
+    the field of the core body (averaged between its elements by the VTU
+    export), which is not defined in the surrounding air and is written
+    there as a near-zero placeholder.
     """
     fig, ax = plt.subplots(figsize=(W1, 68 * MM))
     fig.subplots_adjust(left=0.125, right=0.97, top=0.97, bottom=0.15)
@@ -219,6 +242,7 @@ def flux_profile():
 
 if __name__ == "__main__":
     power_loss()
+    power_loss_per_volume()
     effective_conductivity()
     local_exponent()
     curvature_excess()

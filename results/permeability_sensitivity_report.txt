@@ -1,0 +1,320 @@
+==============================================================================
+SENSITIVITY OF sigma_eff TO THE PERMEABILITY OF THE CORE MODEL
+==============================================================================
+archived identification: mu_r = 1.646e+04 (initial slope of HB)
+  full    2D, mu_r 1.65e4         : 42 of 42 points
+  full    2D, mu_r 6.0e4          : 42 of 42 points
+  full    2D, H-B curve           : 42 of 42 points
+  full    3D, mu_r 6.0e4          :  2 of 42 points
+  full    3D, H-B curve           :  1 of 42 points
+  gap017  3D, H-B curve           : 42 of 42 points
+  gap017  3D, mu_r 1.65e4, 1 %    : 42 of 42 points
+  gap017  3D, mu_r 1.65e4, 1 %, x1.05: 42 of 42 points
+  gap047  3D, mu_r 4.5e4          : 14 of 42 points
+  gap047  3D, H-B curve           : 42 of 42 points
+  gap047  3D, mu_r 1.65e4, 1 %    : 42 of 42 points
+  gap047  3D, mu_r 1.65e4, 1 %, x1.05: 42 of 42 points
+  gap047  3D, H-B, lin. tol. 2e-3 :  2 of 42 points
+  gap047  3D, H-B, core mesh 0.3  :  7 of 42 points
+  full    2D, H-B, flux b         : 42 of 42 points
+  gap047  3D, H-B, flux b         : 14 of 42 points
+  gap047  3D, H-B, flux b, mesh 0.3:  5 of 42 points
+  full    2D, flux control a      : 42 of 42 points
+  full    2D, flux control b      : 42 of 42 points
+  gap047  3D, flux control a      :  7 of 42 points
+  gap047  3D, flux control b      :  7 of 42 points
+
+Ratio sigma_eff(run) / sigma_eff(archived)
+                                               50     500    1000    5000   10000   15000   20000
+  full    2D, mu_r 1.65e4            20 C   1.005   1.005   1.005   1.006   1.007   1.005   1.005
+  full    2D, mu_r 1.65e4            40 C   1.005   1.005   1.005   1.006   1.005   1.006   1.006
+  full    2D, mu_r 1.65e4            60 C   1.005   1.005   1.005   1.005   1.006   1.006   1.004
+  full    2D, mu_r 1.65e4            80 C   1.005   1.003   1.005   1.005   1.006   1.006   1.004
+  full    2D, mu_r 1.65e4           100 C   1.005   1.004   1.005   1.005   1.003   1.004   1.005
+  full    2D, mu_r 1.65e4           120 C   1.005   1.004   1.005   1.005   1.004   1.005   1.005
+  full    2D, mu_r 6.0e4             20 C   1.070   1.212   1.830   3.175   3.882   4.201   4.576
+  full    2D, mu_r 6.0e4             40 C   1.062   1.212   1.574   3.033   3.695   4.044   4.380
+  full    2D, mu_r 6.0e4             60 C   1.042   1.121   1.212   2.562   3.176   3.490   3.871
+  full    2D, mu_r 6.0e4             80 C   1.029   1.085   1.136   2.226   2.807   3.177   3.437
+  full    2D, mu_r 6.0e4            100 C   1.023   1.063   1.094   1.830   2.390   2.724   2.994
+  full    2D, mu_r 6.0e4            120 C   1.016   1.048   1.072   1.346   1.942   2.225   2.479
+  full    2D, H-B curve              20 C   1.039   1.090   1.291   1.925   2.152   2.250   2.351
+  full    2D, H-B curve              40 C   1.036   1.090   1.196   1.874   2.090   2.201   2.300
+  full    2D, H-B curve              60 C   1.026   1.062   1.090   1.675   1.925   2.029   2.146
+  full    2D, H-B curve              80 C   1.018   1.045   1.068   1.498   1.784   1.926   2.010
+  full    2D, H-B curve             100 C   1.013   1.036   1.050   1.291   1.589   1.748   1.858
+  full    2D, H-B curve             120 C   1.009   1.028   1.040   1.126   1.341   1.497   1.635
+  full    3D, mu_r 6.0e4             20 C       -       -       -       -       -   3.962   4.192
+  full    3D, H-B curve              20 C       -       -       -       -       -       -   2.351
+  gap017  3D, H-B curve              20 C   1.068   1.254   1.435   2.108   2.166   2.110   2.067
+  gap017  3D, H-B curve              40 C   1.058   1.236   1.402   2.097   2.161   2.116   2.055
+  gap017  3D, H-B curve              60 C   1.049   1.198   1.284   2.045   2.156   2.122   2.193
+  gap017  3D, H-B curve              80 C   1.017   1.177   1.314   2.039   2.151   2.128   2.111
+  gap017  3D, H-B curve             100 C   1.031   1.179   1.306   2.063   2.146   2.134   2.126
+  gap017  3D, H-B curve             120 C   1.021   1.160   1.274   2.052   2.141   2.141   2.141
+  gap017  3D, mu_r 1.65e4, 1 %       20 C   1.000   0.990   1.000   1.000   0.995   1.004   1.082
+  gap017  3D, mu_r 1.65e4, 1 %       40 C   1.000   1.000   1.000   1.000   0.996   1.011   1.013
+  gap017  3D, mu_r 1.65e4, 1 %       60 C   1.000   1.000   0.976   1.000   0.998   0.999   1.090
+  gap017  3D, mu_r 1.65e4, 1 %       80 C   1.000   1.000   0.982   1.000   0.996   1.002   1.073
+  gap017  3D, mu_r 1.65e4, 1 %      100 C   1.000   1.000   0.986   1.000   0.995   1.004   1.021
+  gap017  3D, mu_r 1.65e4, 1 %      120 C   1.000   1.000   0.986   1.000   0.995   1.004   1.021
+  gap017  3D, mu_r 1.65e4, 1 %, x1.05   20 C   1.007   0.992   1.009   1.011   1.014   1.026   1.068
+  gap017  3D, mu_r 1.65e4, 1 %, x1.05   40 C   1.007   0.999   1.009   1.013   1.014   1.033   1.037
+  gap017  3D, mu_r 1.65e4, 1 %, x1.05   60 C   1.007   1.003   0.978   1.013   1.015   1.019   1.073
+  gap017  3D, mu_r 1.65e4, 1 %, x1.05   80 C   1.007   1.004   0.984   1.013   1.013   1.022   1.064
+  gap017  3D, mu_r 1.65e4, 1 %, x1.05  100 C   1.007   1.003   0.988   1.013   1.012   1.024   1.045
+  gap017  3D, mu_r 1.65e4, 1 %, x1.05  120 C   1.007   1.004   0.989   1.014   1.012   1.024   1.045
+  gap047  3D, mu_r 4.5e4             20 C   1.191   1.215   1.492   2.861   2.469   2.105   1.904
+  gap047  3D, mu_r 4.5e4            120 C   1.081   1.117   1.215   2.850   2.690   2.320   2.028
+  gap047  3D, H-B curve              20 C   1.295   1.392   1.803   2.723   2.240   1.861   1.645
+  gap047  3D, H-B curve              40 C   1.221   1.304   1.708   2.736   2.281   1.943   1.683
+  gap047  3D, H-B curve              60 C   1.286   1.218   1.631   2.749   2.325   1.946   1.682
+  gap047  3D, H-B curve              80 C   1.028   1.212   1.552   2.762   2.367   1.989   1.711
+  gap047  3D, H-B curve             100 C   0.972   1.101   1.455   2.774   2.460   2.032   1.729
+  gap047  3D, H-B curve             120 C   1.097   1.123   1.368   2.787   2.453   2.075   1.770
+  gap047  3D, mu_r 1.65e4, 1 %       20 C   1.000   0.967   0.969   1.000   1.000   1.020   1.072
+  gap047  3D, mu_r 1.65e4, 1 %       40 C   1.000   0.968   0.969   1.000   1.000   1.066   1.074
+  gap047  3D, mu_r 1.65e4, 1 %       60 C   1.000   0.968   1.000   1.000   1.080   1.018   1.053
+  gap047  3D, mu_r 1.65e4, 1 %       80 C   0.968   1.000   1.000   1.000   1.000   1.016   1.054
+  gap047  3D, mu_r 1.65e4, 1 %      100 C   0.967   0.965   0.961   1.000   1.000   1.018   1.054
+  gap047  3D, mu_r 1.65e4, 1 %      120 C   1.000   1.000   0.961   1.000   1.000   1.046   1.053
+  gap047  3D, mu_r 1.65e4, 1 %, x1.05   20 C   0.999   0.971   0.974   0.967   1.051   1.046   1.064
+  gap047  3D, mu_r 1.65e4, 1 %, x1.05   40 C   0.999   0.970   0.974   0.967   1.044   1.059   1.065
+  gap047  3D, mu_r 1.65e4, 1 %, x1.05   60 C   0.999   0.970   0.998   0.965   1.063   1.045   1.054
+  gap047  3D, mu_r 1.65e4, 1 %, x1.05   80 C   0.968   1.001   0.998   0.966   1.046   1.044   1.055
+  gap047  3D, mu_r 1.65e4, 1 %, x1.05  100 C   0.968   0.966   0.965   0.966   1.058   1.046   1.054
+  gap047  3D, mu_r 1.65e4, 1 %, x1.05  120 C   1.000   1.000   0.964   0.968   1.034   1.050   1.054
+  gap047  3D, H-B, lin. tol. 2e-3    20 C       -       -       -       -   2.224       -   1.645
+  gap047  3D, H-B, core mesh 0.3     20 C   1.308   1.413   1.838   2.840   2.352   1.992   1.771
+  full    2D, H-B, flux b            20 C   2.414   2.859   3.118   3.521   3.651   3.675   3.685
+  full    2D, H-B, flux b            40 C   2.375   2.859   3.038   3.487   3.619   3.665   3.688
+  full    2D, H-B, flux b            60 C   2.270   2.647   2.858   3.361   3.522   3.589   3.641
+  full    2D, H-B, flux b            80 C   2.194   2.493   2.705   3.255   3.430   3.523   3.573
+  full    2D, H-B, flux b           100 C   2.154   2.383   2.530   3.119   3.305   3.404   3.475
+  full    2D, H-B, flux b           120 C   2.112   2.302   2.424   2.952   3.152   3.254   3.337
+  gap047  3D, H-B, flux b            20 C   3.388   3.685   4.515   4.949   3.794   3.252   2.808
+  gap047  3D, H-B, flux b           120 C   2.591   2.664   3.571   5.194   4.284   3.581   3.043
+  gap047  3D, H-B, flux b, mesh 0.3   20 C   3.212       -   4.282   4.697       -       -   2.610
+  gap047  3D, H-B, flux b, mesh 0.3  120 C       -       -       -       -       -       -   2.788
+  full    2D, flux control a         20 C   1.005   1.006   1.007   1.011   1.017   1.018   1.024
+  full    2D, flux control a         40 C   1.005   1.006   1.007   1.011   1.013   1.018   1.022
+  full    2D, flux control a         60 C   1.005   1.006   1.006   1.009   1.012   1.014   1.014
+  full    2D, flux control a         80 C   1.005   1.004   1.006   1.008   1.010   1.012   1.012
+  full    2D, flux control a        100 C   1.005   1.004   1.005   1.008   1.007   1.009   1.010
+  full    2D, flux control a        120 C   1.005   1.005   1.006   1.007   1.007   1.008   1.009
+  full    2D, flux control b         20 C   2.099   2.162   2.233   2.567   2.938   3.169   3.477
+  full    2D, flux control b         40 C   2.094   2.162   2.207   2.512   2.823   3.048   3.308
+  full    2D, flux control b         60 C   2.083   2.127   2.161   2.369   2.567   2.713   2.930
+  full    2D, flux control b         80 C   2.075   2.104   2.134   2.295   2.437   2.568   2.685
+  full    2D, flux control b        100 C   2.071   2.093   2.112   2.234   2.326   2.410   2.496
+  full    2D, flux control b        120 C   2.067   2.085   2.100   2.184   2.245   2.294   2.349
+  gap047  3D, flux control a         20 C   0.994   0.958   0.944   0.793   0.696   0.652   0.661
+  gap047  3D, flux control b         20 C   2.098   2.050   2.132   2.754   2.616   2.420   2.410
+
+Flux measure of the identification against the flux amplitude, gap047
+  one solve (archived tolerances, no VTU export) at each archived (H, sigma_eff);
+  c = (|Phi| / 1 cm2) / B_ctrl, |Phi| the peak flux through the whole
+  core cross-section (azimuthal mean); c/c(50 Hz) is the change of the
+  ratio that a constant offset of the flux normalisation would not give
+                        50     500    1000    5000   10000   15000   20000
+    20 C  c        1.0295  1.0270  1.0204  0.9617  0.9232  0.9055  0.8988
+    20 C  c/c50    1.0000  0.9976  0.9911  0.9341  0.8967  0.8795  0.8730
+   120 C  c             -       -       -       -       -  0.9146  0.9014
+
+Complete frequency columns: curvature excess and power-law exponents
+  da2 = a2(sigma_eff) - a2(P); b_dev = b_sigma - (b_P - 2); f_min and the
+  rise to 20 kHz are read from the identified values; local extrema are
+  interior frequencies where sigma_eff is below (min) or above (max) both
+  neighbours
+  full    archived, mu_r 1.65e4      20 C: a2 0.0193, da2 +0.0054, b_dev +0.020, minimum 20000 Hz, rise 0.0 %, local extrema: none
+  full    archived, mu_r 1.65e4      40 C: a2 0.0155, da2 +0.0045, b_dev +0.018, minimum 20000 Hz, rise 0.0 %, local extrema: none
+  full    archived, mu_r 1.65e4      60 C: a2 0.0129, da2 +0.0031, b_dev +0.012, minimum 20000 Hz, rise 0.0 %, local extrema: none
+  full    archived, mu_r 1.65e4      80 C: a2 0.0096, da2 +0.0024, b_dev +0.010, minimum 20000 Hz, rise 0.0 %, local extrema: none
+  full    archived, mu_r 1.65e4     100 C: a2 0.0102, da2 +0.0018, b_dev +0.007, minimum 20000 Hz, rise 0.0 %, local extrema: none
+  full    archived, mu_r 1.65e4     120 C: a2 0.0037, da2 +0.0012, b_dev +0.005, minimum 20000 Hz, rise 0.0 %, local extrema: none
+  full    2D, mu_r 1.65e4            20 C: a2 0.0193, da2 +0.0054, b_dev +0.020, minimum 20000 Hz, rise 0.0 %, local extrema: none
+  full    2D, mu_r 1.65e4            40 C: a2 0.0156, da2 +0.0045, b_dev +0.018, minimum 20000 Hz, rise 0.0 %, local extrema: none
+  full    2D, mu_r 1.65e4            60 C: a2 0.0129, da2 +0.0031, b_dev +0.012, minimum 20000 Hz, rise 0.0 %, local extrema: none
+  full    2D, mu_r 1.65e4            80 C: a2 0.0097, da2 +0.0024, b_dev +0.010, minimum 20000 Hz, rise 0.0 %, local extrema: none
+  full    2D, mu_r 1.65e4           100 C: a2 0.0102, da2 +0.0018, b_dev +0.007, minimum 20000 Hz, rise 0.0 %, local extrema: none
+  full    2D, mu_r 1.65e4           120 C: a2 0.0037, da2 +0.0012, b_dev +0.005, minimum 20000 Hz, rise 0.0 %, local extrema: none
+  full    2D, mu_r 6.0e4             20 C: a2 0.0496, da2 +0.0358, b_dev +0.290, minimum 20000 Hz, rise 0.0 %, local extrema: none
+  full    2D, mu_r 6.0e4             40 C: a2 0.0519, da2 +0.0409, b_dev +0.283, minimum 20000 Hz, rise 0.0 %, local extrema: none
+  full    2D, mu_r 6.0e4             60 C: a2 0.0615, da2 +0.0517, b_dev +0.262, minimum 20000 Hz, rise 0.0 %, local extrema: none
+  full    2D, mu_r 6.0e4             80 C: a2 0.0589, da2 +0.0517, b_dev +0.239, minimum 20000 Hz, rise 0.0 %, local extrema: none
+  full    2D, mu_r 6.0e4            100 C: a2 0.0579, da2 +0.0495, b_dev +0.206, minimum 20000 Hz, rise 0.0 %, local extrema: none
+  full    2D, mu_r 6.0e4            120 C: a2 0.0485, da2 +0.0459, b_dev +0.160, minimum 20000 Hz, rise 0.0 %, local extrema: none
+  full    2D, H-B curve              20 C: a2 0.0418, da2 +0.0280, b_dev +0.176, minimum 20000 Hz, rise 0.0 %, local extrema: none
+  full    2D, H-B curve              40 C: a2 0.0412, da2 +0.0302, b_dev +0.171, minimum 20000 Hz, rise 0.0 %, local extrema: none
+  full    2D, H-B curve              60 C: a2 0.0423, da2 +0.0325, b_dev +0.154, minimum 20000 Hz, rise 0.0 %, local extrema: none
+  full    2D, H-B curve              80 C: a2 0.0394, da2 +0.0322, b_dev +0.138, minimum 20000 Hz, rise 0.0 %, local extrema: none
+  full    2D, H-B curve             100 C: a2 0.0394, da2 +0.0311, b_dev +0.115, minimum 20000 Hz, rise 0.0 %, local extrema: none
+  full    2D, H-B curve             120 C: a2 0.0282, da2 +0.0256, b_dev +0.083, minimum 20000 Hz, rise 0.0 %, local extrema: none
+  full    2D, H-B, flux b            20 C: a2 0.0156, da2 +0.0018, b_dev +0.094, minimum 20000 Hz, rise 0.0 %, local extrema: none
+  full    2D, H-B, flux b            40 C: a2 0.0125, da2 +0.0015, b_dev +0.093, minimum 20000 Hz, rise 0.0 %, local extrema: none
+  full    2D, H-B, flux b            60 C: a2 0.0139, da2 +0.0041, b_dev +0.095, minimum 20000 Hz, rise 0.0 %, local extrema: none
+  full    2D, H-B, flux b            80 C: a2 0.0138, da2 +0.0066, b_dev +0.097, minimum 20000 Hz, rise 0.0 %, local extrema: none
+  full    2D, H-B, flux b           100 C: a2 0.0181, da2 +0.0097, b_dev +0.094, minimum 20000 Hz, rise 0.0 %, local extrema: none
+  full    2D, H-B, flux b           120 C: a2 0.0130, da2 +0.0105, b_dev +0.088, minimum 20000 Hz, rise 0.0 %, local extrema: none
+  full    2D, flux control a         20 C: a2 0.0201, da2 +0.0062, b_dev +0.023, minimum 20000 Hz, rise 0.0 %, local extrema: none
+  full    2D, flux control a         40 C: a2 0.0162, da2 +0.0052, b_dev +0.020, minimum 20000 Hz, rise 0.0 %, local extrema: none
+  full    2D, flux control a         60 C: a2 0.0134, da2 +0.0036, b_dev +0.014, minimum 20000 Hz, rise 0.0 %, local extrema: none
+  full    2D, flux control a         80 C: a2 0.0100, da2 +0.0027, b_dev +0.011, minimum 20000 Hz, rise 0.0 %, local extrema: none
+  full    2D, flux control a        100 C: a2 0.0104, da2 +0.0020, b_dev +0.008, minimum 20000 Hz, rise 0.0 %, local extrema: none
+  full    2D, flux control a        120 C: a2 0.0039, da2 +0.0014, b_dev +0.006, minimum 20000 Hz, rise 0.0 %, local extrema: none
+  full    2D, flux control b         20 C: a2 0.0404, da2 +0.0265, b_dev +0.104, minimum 20000 Hz, rise 0.0 %, local extrema: none
+  full    2D, flux control b         40 C: a2 0.0347, da2 +0.0236, b_dev +0.093, minimum 20000 Hz, rise 0.0 %, local extrema: none
+  full    2D, flux control b         60 C: a2 0.0272, da2 +0.0175, b_dev +0.067, minimum 20000 Hz, rise 0.0 %, local extrema: none
+  full    2D, flux control b         80 C: a2 0.0207, da2 +0.0135, b_dev +0.052, minimum 20000 Hz, rise 0.0 %, local extrema: none
+  full    2D, flux control b        100 C: a2 0.0181, da2 +0.0097, b_dev +0.038, minimum 20000 Hz, rise 0.0 %, local extrema: none
+  full    2D, flux control b        120 C: a2 0.0089, da2 +0.0064, b_dev +0.026, minimum 20000 Hz, rise 0.0 %, local extrema: none
+  gap017  archived, mu_r 1.65e4      20 C: a2 0.0462, da2 +0.0220, b_dev +0.075, minimum 15000 Hz, rise 2.2 %, local extrema: min 15000
+  gap017  archived, mu_r 1.65e4      40 C: a2 0.0394, da2 +0.0229, b_dev +0.074, minimum 20000 Hz, rise 0.0 %, local extrema: none
+  gap017  archived, mu_r 1.65e4      60 C: a2 0.0305, da2 +0.0183, b_dev +0.065, minimum 15000 Hz, rise 4.4 %, local extrema: min 15000
+  gap017  archived, mu_r 1.65e4      80 C: a2 0.0291, da2 +0.0194, b_dev +0.066, minimum 15000 Hz, rise 7.9 %, local extrema: min 15000
+  gap017  archived, mu_r 1.65e4     100 C: a2 0.0346, da2 +0.0187, b_dev +0.064, minimum 20000 Hz, rise 0.0 %, local extrema: none
+  gap017  archived, mu_r 1.65e4     120 C: a2 0.0356, da2 +0.0189, b_dev +0.064, minimum 20000 Hz, rise 0.0 %, local extrema: none
+  gap017  3D, H-B curve              20 C: a2 0.0489, da2 +0.0247, b_dev +0.205, minimum 15000 Hz, rise 0.1 %, local extrema: min 15000
+  gap017  3D, H-B curve              40 C: a2 0.0434, da2 +0.0269, b_dev +0.207, minimum 20000 Hz, rise 0.0 %, local extrema: none
+  gap017  3D, H-B curve              60 C: a2 0.0436, da2 +0.0313, b_dev +0.207, minimum 15000 Hz, rise 7.8 %, local extrema: min 15000
+  gap017  3D, H-B curve              80 C: a2 0.0384, da2 +0.0287, b_dev +0.210, minimum 15000 Hz, rise 7.0 %, local extrema: min 15000
+  gap017  3D, H-B curve             100 C: a2 0.0450, da2 +0.0291, b_dev +0.207, minimum 20000 Hz, rise 0.0 %, local extrema: none
+  gap017  3D, H-B curve             120 C: a2 0.0480, da2 +0.0314, b_dev +0.210, minimum 20000 Hz, rise 0.0 %, local extrema: none
+  gap017  3D, mu_r 1.65e4, 1 %       20 C: a2 0.0500, da2 +0.0259, b_dev +0.081, minimum 15000 Hz, rise 10.1 %, local extrema: min 15000
+  gap017  3D, mu_r 1.65e4, 1 %       40 C: a2 0.0402, da2 +0.0237, b_dev +0.076, minimum 20000 Hz, rise 0.0 %, local extrema: none
+  gap017  3D, mu_r 1.65e4, 1 %       60 C: a2 0.0354, da2 +0.0232, b_dev +0.072, minimum 15000 Hz, rise 13.8 %, local extrema: min 15000
+  gap017  3D, mu_r 1.65e4, 1 %       80 C: a2 0.0330, da2 +0.0233, b_dev +0.071, minimum 15000 Hz, rise 15.6 %, local extrema: min 15000
+  gap017  3D, mu_r 1.65e4, 1 %      100 C: a2 0.0363, da2 +0.0204, b_dev +0.066, minimum 15000 Hz, rise 0.5 %, local extrema: min 15000
+  gap017  3D, mu_r 1.65e4, 1 %      120 C: a2 0.0373, da2 +0.0207, b_dev +0.066, minimum 15000 Hz, rise 0.5 %, local extrema: min 15000
+  gap017  3D, mu_r 1.65e4, 1 %, x1.05   20 C: a2 0.0496, da2 +0.0254, b_dev +0.082, minimum 15000 Hz, rise 6.4 %, local extrema: min 15000
+  gap017  3D, mu_r 1.65e4, 1 %, x1.05   40 C: a2 0.0414, da2 +0.0248, b_dev +0.079, minimum 20000 Hz, rise 0.0 %, local extrema: none
+  gap017  3D, mu_r 1.65e4, 1 %, x1.05   60 C: a2 0.0350, da2 +0.0228, b_dev +0.072, minimum 15000 Hz, rise 9.8 %, local extrema: min 15000
+  gap017  3D, mu_r 1.65e4, 1 %, x1.05   80 C: a2 0.0329, da2 +0.0232, b_dev +0.072, minimum 15000 Hz, rise 12.4 %, local extrema: min 15000
+  gap017  3D, mu_r 1.65e4, 1 %, x1.05  100 C: a2 0.0375, da2 +0.0216, b_dev +0.069, minimum 15000 Hz, rise 0.7 %, local extrema: min 15000
+  gap017  3D, mu_r 1.65e4, 1 %, x1.05  120 C: a2 0.0385, da2 +0.0218, b_dev +0.069, minimum 15000 Hz, rise 0.7 %, local extrema: min 15000
+  gap047  archived, mu_r 1.65e4      20 C: a2 0.1271, da2 +0.0587, b_dev +0.203, minimum 5000 Hz, rise 18.4 %, local extrema: min 5000
+  gap047  archived, mu_r 1.65e4      40 C: a2 0.1267, da2 +0.0578, b_dev +0.197, minimum 5000 Hz, rise 20.7 %, local extrema: min 5000
+  gap047  archived, mu_r 1.65e4      60 C: a2 0.1437, da2 +0.0603, b_dev +0.193, minimum 5000 Hz, rise 25.3 %, local extrema: min 5000
+  gap047  archived, mu_r 1.65e4      80 C: a2 0.1221, da2 +0.0621, b_dev +0.188, minimum 5000 Hz, rise 24.0 %, local extrema: min 5000
+  gap047  archived, mu_r 1.65e4     100 C: a2 0.1035, da2 +0.0580, b_dev +0.181, minimum 5000 Hz, rise 27.5 %, local extrema: min 5000
+  gap047  archived, mu_r 1.65e4     120 C: a2 0.1338, da2 +0.0568, b_dev +0.183, minimum 5000 Hz, rise 22.9 %, local extrema: min 5000
+  gap047  3D, mu_r 4.5e4             20 C: a2 0.1238, da2 +0.0554, b_dev +0.328, minimum 1000 Hz, rise 7.6 %, local extrema: min 1000, max 5000, min 15000
+  gap047  3D, mu_r 4.5e4            120 C: a2 0.1447, da2 +0.0676, b_dev +0.346, minimum 1000 Hz, rise 58.5 %, local extrema: min 1000, max 5000, min 15000
+  gap047  3D, H-B curve              20 C: a2 0.1048, da2 +0.0363, b_dev +0.279, minimum 20000 Hz, rise 0.0 %, local extrema: min 1000, max 5000
+  gap047  3D, H-B curve              40 C: a2 0.1085, da2 +0.0397, b_dev +0.291, minimum 20000 Hz, rise 0.0 %, local extrema: min 1000, max 5000
+  gap047  3D, H-B curve              60 C: a2 0.1340, da2 +0.0507, b_dev +0.287, minimum 15000 Hz, rise 1.3 %, local extrema: min 1000, max 5000, min 15000
+  gap047  3D, H-B curve              80 C: a2 0.1031, da2 +0.0431, b_dev +0.317, minimum 1000 Hz, rise 5.2 %, local extrema: min 1000, max 5000, min 15000
+  gap047  3D, H-B curve             100 C: a2 0.0898, da2 +0.0443, b_dev +0.329, minimum 500 Hz, rise 17.9 %, local extrema: min 500, max 5000, min 15000
+  gap047  3D, H-B curve             120 C: a2 0.1311, da2 +0.0541, b_dev +0.318, minimum 1000 Hz, rise 22.8 %, local extrema: min 1000, max 5000, min 15000
+  gap047  3D, mu_r 1.65e4, 1 %       20 C: a2 0.1337, da2 +0.0653, b_dev +0.213, minimum 5000 Hz, rise 27.0 %, local extrema: min 5000
+  gap047  3D, mu_r 1.65e4, 1 %       40 C: a2 0.1343, da2 +0.0655, b_dev +0.209, minimum 5000 Hz, rise 29.6 %, local extrema: min 5000
+  gap047  3D, mu_r 1.65e4, 1 %       60 C: a2 0.1479, da2 +0.0646, b_dev +0.204, minimum 5000 Hz, rise 32.0 %, local extrema: min 5000, max 10000, min 15000
+  gap047  3D, mu_r 1.65e4, 1 %       80 C: a2 0.1227, da2 +0.0627, b_dev +0.198, minimum 5000 Hz, rise 30.8 %, local extrema: min 5000
+  gap047  3D, mu_r 1.65e4, 1 %      100 C: a2 0.1079, da2 +0.0624, b_dev +0.194, minimum 5000 Hz, rise 34.4 %, local extrema: min 5000
+  gap047  3D, mu_r 1.65e4, 1 %      120 C: a2 0.1392, da2 +0.0622, b_dev +0.191, minimum 5000 Hz, rise 29.4 %, local extrema: min 5000
+  gap047  3D, mu_r 1.65e4, 1 %, x1.05   20 C: a2 0.1345, da2 +0.0660, b_dev +0.215, minimum 5000 Hz, rise 30.2 %, local extrema: min 5000
+  gap047  3D, mu_r 1.65e4, 1 %, x1.05   40 C: a2 0.1344, da2 +0.0656, b_dev +0.209, minimum 5000 Hz, rise 32.9 %, local extrema: min 5000
+  gap047  3D, mu_r 1.65e4, 1 %, x1.05   60 C: a2 0.1494, da2 +0.0661, b_dev +0.204, minimum 5000 Hz, rise 36.8 %, local extrema: min 5000, max 10000, min 15000
+  gap047  3D, mu_r 1.65e4, 1 %, x1.05   80 C: a2 0.1245, da2 +0.0644, b_dev +0.201, minimum 5000 Hz, rise 35.4 %, local extrema: min 5000
+  gap047  3D, mu_r 1.65e4, 1 %, x1.05  100 C: a2 0.1094, da2 +0.0639, b_dev +0.197, minimum 5000 Hz, rise 39.2 %, local extrema: min 5000
+  gap047  3D, mu_r 1.65e4, 1 %, x1.05  120 C: a2 0.1401, da2 +0.0631, b_dev +0.192, minimum 5000 Hz, rise 33.8 %, local extrema: min 5000
+  gap047  3D, H-B, core mesh 0.3     20 C: a2 0.1072, da2 +0.0388, b_dev +0.290, minimum 15000 Hz, rise 0.2 %, local extrema: min 1000, max 5000, min 15000
+  gap047  3D, H-B, flux b            20 C: a2 0.0887, da2 +0.0203, b_dev +0.189, minimum 20000 Hz, rise 0.0 %, local extrema: none
+  gap047  3D, H-B, flux b           120 C: a2 0.1111, da2 +0.0340, b_dev +0.249, minimum 15000 Hz, rise 1.4 %, local extrema: min 500, max 5000, min 15000
+  gap047  3D, flux control a         20 C: a2 0.1103, da2 +0.0418, b_dev +0.125, minimum 15000 Hz, rise 14.3 %, local extrema: min 15000
+  gap047  3D, flux control b         20 C: a2 0.1292, da2 +0.0607, b_dev +0.242, minimum 15000 Hz, rise 12.3 %, local extrema: min 15000
+
+Mean curvature excess over the complete columns
+  full    archived, mu_r 1.65e4   : da2 mean 0.0031, range 0.0012 to 0.0054 (6 temperatures)
+  full    2D, mu_r 1.65e4         : da2 mean 0.0031, range 0.0012 to 0.0054 (6 temperatures)
+  full    2D, mu_r 6.0e4          : da2 mean 0.0459, range 0.0358 to 0.0517 (6 temperatures)
+  full    2D, H-B curve           : da2 mean 0.0299, range 0.0256 to 0.0325 (6 temperatures)
+  full    2D, H-B, flux b         : da2 mean 0.0057, range 0.0015 to 0.0105 (6 temperatures)
+  full    2D, flux control a      : da2 mean 0.0035, range 0.0014 to 0.0062 (6 temperatures)
+  full    2D, flux control b      : da2 mean 0.0162, range 0.0064 to 0.0265 (6 temperatures)
+  gap017  archived, mu_r 1.65e4   : da2 mean 0.0200, range 0.0183 to 0.0229 (6 temperatures)
+  gap017  3D, H-B curve           : da2 mean 0.0287, range 0.0247 to 0.0314 (6 temperatures)
+  gap017  3D, mu_r 1.65e4, 1 %    : da2 mean 0.0229, range 0.0204 to 0.0259 (6 temperatures)
+  gap017  3D, mu_r 1.65e4, 1 %, x1.05: da2 mean 0.0233, range 0.0216 to 0.0254 (6 temperatures)
+  gap047  archived, mu_r 1.65e4   : da2 mean 0.0590, range 0.0568 to 0.0621 (6 temperatures)
+  gap047  3D, mu_r 4.5e4          : da2 mean 0.0615, range 0.0554 to 0.0676 (2 temperatures)
+  gap047  3D, H-B curve           : da2 mean 0.0447, range 0.0363 to 0.0541 (6 temperatures)
+  gap047  3D, mu_r 1.65e4, 1 %    : da2 mean 0.0638, range 0.0622 to 0.0655 (6 temperatures)
+  gap047  3D, mu_r 1.65e4, 1 %, x1.05: da2 mean 0.0649, range 0.0631 to 0.0661 (6 temperatures)
+  gap047  3D, H-B, core mesh 0.3  : da2 mean 0.0388, range 0.0388 to 0.0388 (1 temperatures)
+  gap047  3D, H-B, flux b         : da2 mean 0.0272, range 0.0203 to 0.0340 (2 temperatures)
+  gap047  3D, flux control a      : da2 mean 0.0418, range 0.0418 to 0.0418 (1 temperatures)
+  gap047  3D, flux control b      : da2 mean 0.0607, range 0.0607 to 0.0607 (1 temperatures)
+
+Loss sensitivity s = d ln(P/B^2) / d ln(sigma_eff) at fixed B,
+initial permeability (loss_sensitivity.json); min to max over the six
+temperatures
+                    50         500        1000        5000       10000       15000       20000
+  full      0.99-1.00  0.97-0.99  0.96-0.99  0.90-0.97  0.85-0.96  0.82-0.95  0.77-0.94
+  gap017    0.99-1.00  0.95-0.97  0.93-0.95  0.76-0.80  0.62-0.67  0.56-0.59  0.49-0.54
+  gap047    0.95-0.99  0.93-0.97  0.88-0.93  0.54-0.59  0.38-0.40  0.43-0.49  0.50-0.52
+
+Standard uncertainty of the loss at fixed B: 4.36 % with the 2 % criteria of the archived runs, 3.74 % with 1 % criteria; that of
+sigma_eff is this value divided by s (k = 1), min to max over temperature
+  full       4.4- 4.4   4.4- 4.5   4.4- 4.5   4.5- 4.8   4.6- 5.1   4.6- 5.3   4.7- 5.7
+  gap017     4.4- 4.4   4.5- 4.6   4.6- 4.7   5.4- 5.7   6.5- 7.0   7.3- 7.8   8.1- 8.9
+  gap047     4.4- 4.6   4.5- 4.7   4.7- 4.9   7.4- 8.1  11.0-11.5   8.9-10.1   8.3- 8.6
+
+Rise of sigma_eff of the 0.47 mm core from its minimum to 20 kHz and
+the expanded uncertainty U (k = 2) of that ratio, independent terms
+  archived (2 % criteria):
+    20 C: min 5000 Hz, rise 18.4 %, U 23.3 %, rise/U 0.79
+    40 C: min 5000 Hz, rise 20.7 %, U 23.1 %, rise/U 0.90
+    60 C: min 5000 Hz, rise 25.3 %, U 22.9 %, rise/U 1.10
+    80 C: min 5000 Hz, rise 24.0 %, U 22.9 %, rise/U 1.05
+    100 C: min 5000 Hz, rise 27.5 %, U 22.7 %, rise/U 1.21
+    120 C: min 5000 Hz, rise 22.9 %, U 22.8 %, rise/U 1.00
+  1 %, start archived:
+    20 C: min 5000 Hz, rise 27.0 %, U 20.0 %, rise/U 1.35
+    40 C: min 5000 Hz, rise 29.6 %, U 19.8 %, rise/U 1.49
+    60 C: min 5000 Hz, rise 32.0 %, U 19.7 %, rise/U 1.63
+    80 C: min 5000 Hz, rise 30.8 %, U 19.6 %, rise/U 1.57
+    100 C: min 5000 Hz, rise 34.4 %, U 19.5 %, rise/U 1.77
+    120 C: min 5000 Hz, rise 29.4 %, U 19.5 %, rise/U 1.51
+    sigma_eff / archived: 0.961 to 1.080
+  1 %, start x1.05:
+    20 C: min 5000 Hz, rise 30.2 %, U 20.0 %, rise/U 1.52
+    40 C: min 5000 Hz, rise 32.9 %, U 19.8 %, rise/U 1.66
+    60 C: min 5000 Hz, rise 36.8 %, U 19.7 %, rise/U 1.87
+    80 C: min 5000 Hz, rise 35.4 %, U 19.6 %, rise/U 1.80
+    100 C: min 5000 Hz, rise 39.2 %, U 19.5 %, rise/U 2.01
+    120 C: min 5000 Hz, rise 33.8 %, U 19.5 %, rise/U 1.73
+    sigma_eff / archived: 0.964 to 1.065
+
+Iterated permeability, 0.47 mm core: s estimated from successive runs 0.51 at 1 kHz and 0.61 at 5 kHz;
+U (k = 2) of the ratio sigma(5 kHz) / sigma(1 kHz) with 1 % criteria 19.2 %
+    20 C: increase 1 -> 5 kHz   7.6 %, not resolved; 5 -> 20 kHz  -28.5 %; 15 -> 20 kHz  -0.3 %
+    40 C: increase 1 -> 5 kHz  15.0 %, not resolved; 5 -> 20 kHz  -25.8 %; 15 -> 20 kHz  -1.6 %
+    60 C: increase 1 -> 5 kHz  27.0 %, resolved; 5 -> 20 kHz  -23.4 %; 15 -> 20 kHz  +1.3 %
+    80 C: increase 1 -> 5 kHz  36.9 %, resolved; 5 -> 20 kHz  -23.1 %; 15 -> 20 kHz  +2.2 %
+   100 C: increase 1 -> 5 kHz  41.2 %, resolved; 5 -> 20 kHz  -20.5 %; 15 -> 20 kHz  +1.3 %
+   120 C: increase 1 -> 5 kHz  57.4 %, resolved; 5 -> 20 kHz  -22.0 %; 15 -> 20 kHz  +1.8 %
+
+Iterated permeability together with the flux amplitude over 0.72 cm2
+(B(H) curve scaled by the fill factor; the representation consistent with
+the magnetisation curve and with the instrument)
+  full    2D, H-B, flux b    20 C: sigma_eff/archived 2.41 to 3.69, da2 +0.0018 +- 0.0039 (95 %), b_dev +0.094, extrema: none; B_max/(mu0 H) 36752 at 50 Hz to 9186 at 20 kHz; 1 -> 5 kHz -63.4 %, 5 -> 20 kHz -54.7 %, 15 -> 20 kHz -11.3 %
+  full    2D, H-B, flux b    40 C: sigma_eff/archived 2.38 to 3.69, da2 +0.0015 +- 0.0022 (95 %), b_dev +0.093, extrema: none; B_max/(mu0 H) 38197 at 50 Hz to 9848 at 20 kHz; 1 -> 5 kHz -61.9 %, 5 -> 20 kHz -56.2 %, 15 -> 20 kHz -13.3 %
+  full    2D, H-B, flux b    60 C: sigma_eff/archived 2.27 to 3.64, da2 +0.0041 +- 0.0047 (95 %), b_dev +0.095, extrema: none; B_max/(mu0 H) 42931 at 50 Hz to 11503 at 20 kHz; 1 -> 5 kHz -60.7 %, 5 -> 20 kHz -56.6 %, 15 -> 20 kHz -12.2 %
+  full    2D, H-B, flux b    80 C: sigma_eff/archived 2.19 to 3.57, da2 +0.0066 +- 0.0064 (95 %), b_dev +0.097, extrema: none; B_max/(mu0 H) 47204 at 50 Hz to 13036 at 20 kHz; 1 -> 5 kHz -58.8 %, 5 -> 20 kHz -57.3 %, 15 -> 20 kHz -16.0 %
+  full    2D, H-B, flux b   100 C: sigma_eff/archived 2.15 to 3.47, da2 +0.0097 +- 0.0074 (95 %), b_dev +0.094, extrema: none; B_max/(mu0 H) 49795 at 50 Hz to 14878 at 20 kHz; 1 -> 5 kHz -56.3 %, 5 -> 20 kHz -57.6 %, 15 -> 20 kHz -15.8 %
+  full    2D, H-B, flux b   120 C: sigma_eff/archived 2.11 to 3.34, da2 +0.0105 +- 0.0062 (95 %), b_dev +0.088, extrema: none; B_max/(mu0 H) 52683 at 50 Hz to 17318 at 20 kHz; 1 -> 5 kHz -57.8 %, 5 -> 20 kHz -58.1 %, 15 -> 20 kHz -15.4 %
+  gap047  3D, H-B, flux b    20 C: sigma_eff/archived 2.81 to 4.95, da2 +0.0203 +- 0.0241 (95 %), b_dev +0.189, extrema: none; B_max/(mu0 H) 226 at 50 Hz to 222 at 20 kHz; 1 -> 5 kHz -21.9 %, 5 -> 20 kHz -32.8 %, 15 -> 20 kHz -2.7 %
+  gap047  3D, H-B, flux b   120 C: sigma_eff/archived 2.59 to 5.19, da2 +0.0340 +- 0.0438 (95 %), b_dev +0.249, extrema: min 500, max 5000, min 15000; B_max/(mu0 H) 224 at 50 Hz to 221 at 20 kHz; 1 -> 5 kHz +12.4 %, 5 -> 20 kHz -28.0 %, 15 -> 20 kHz +1.4 %
+  wrote sigma_eff_combined.csv (61 points)
+  gap047: s estimated from successive runs 0.56 at 1 kHz, 0.79 at 5 kHz, 0.85 at 20 kHz;
+  U (k = 2) of the ratio of two values with 1 % criteria: 16.3 % for 1 and 5 kHz, 12.9 % for 5 and 20 kHz
+      20 C: 1 -> 5 kHz -21.9 % (resolved), 5 -> 20 kHz -32.8 % (resolved); steps -86.9, -15.7, -21.9, -20.5, -13.2, -2.7 %
+     120 C: 1 -> 5 kHz +12.4 % (not resolved), 5 -> 20 kHz -28.0 % (resolved); steps -88.6, +8.7, +12.4, -16.3, -15.2, +1.4 %
+    0.3 mm against 0.5 mm core mesh, 50 Hz, 20 C: -5.2 % in sigma_eff, +1.58 % in H
+    0.3 mm against 0.5 mm core mesh, 1000 Hz, 20 C: -5.2 % in sigma_eff, +1.67 % in H
+    0.3 mm against 0.5 mm core mesh, 5000 Hz, 20 C: -5.1 % in sigma_eff, +2.27 % in H
+    0.3 mm against 0.5 mm core mesh, 20000 Hz, 20 C: -7.1 % in sigma_eff, +3.22 % in H
+    0.3 mm against 0.5 mm core mesh, 20000 Hz, 120 C: -8.4 % in sigma_eff, +2.60 % in H
+
+wrote sigma_eff_iterated.csv (126 points)

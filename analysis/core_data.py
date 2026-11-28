@@ -26,14 +26,16 @@ Peak flux density of the measurements:
     2 x 0.47 mm   Bmax = 0.1 T, limited by the magnetising current source
 
 Flux normalisation used by the identification.  The control quantity of
-the inner loop is the flux integral over a rectangular window enclosing
-the core cross-section, divided by the reference area A0 = 1 cm^2, and
-that quantity is driven to Bmax.  Because the geometric cross-section of
-the modelled ring is 0.90 cm^2, the corresponding cross-section average
-of |B| is 1.10 Bmax (verified on the stored FEM field of the 0.47 mm
-case).  A constant offset of the flux normalisation rescales S by a
-frequency- and temperature-independent factor and therefore shifts only
-the constant term a0 of the extended fit; see docs/documentation.md.
+the inner loop is hypot(sum |Re B|, sum |Im B|) over a rectangular window
+around the core cross-section (azimuthal mean), divided by the reference
+area A0 = 1 cm^2, and that quantity is driven to Bmax.  Because the
+geometric cross-section of the modelled ring is 0.90 cm^2, the
+corresponding cross-section average of |B| is 1.15 to 1.27 Bmax,
+depending on the field.  In the unshielded limit an offset between this
+measure and the flux the instrument measures rescales S by a constant
+factor and shifts only the constant term a0 of the extended fit; where
+the field is shielded the offset depends on frequency (see
+docs/documentation.md, sections 5.3 and 14).
 
 verify_data.py checks these matrices against the files they were
 transcribed from.
@@ -121,7 +123,8 @@ CORES = {
                "label": "2 gaps, 0.47 mm"},
 }
 
-# Core geometry (source: Wymiary rdzenia.xlsx, not kept here).
+# Core geometry, from the record of the core dimensions (a spreadsheet that
+# is not part of this repository).
 # fill_factor is consistent with area_eff_cm2 = fill_factor * area_geom_cm2.
 # n_layers is the radial build divided by the ribbon pitch,
 # (OD-ID)/2 / (ribbon_um / fill_factor).

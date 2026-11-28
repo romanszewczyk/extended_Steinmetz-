@@ -1,5 +1,5 @@
 ==============================================================================
-EXTENDED STEINMETZ ANALYSIS -- full numerical report
+EXTENDED STEINMETZ ANALYSIS: full numerical report
 ==============================================================================
 grid: 7 frequencies 50-20000 Hz, 6 temperatures 20-120 C, 3 configurations = 126 operating points
 core: OD 49.0 mm, ID 31.0 mm, h 10.0 mm, A_geom 0.9 cm2, A_eff 0.72 cm2, 327 ribbon layers
@@ -83,10 +83,13 @@ Consistency with the unshielded eddy-current limit
   the curvature that the mapping does not produce by itself.
   full    : <b_P> =  1.285, <b_S> = -0.703, <b_P>-2 = -0.715, deviation =  0.012
             da2 per temperature:  0.005  0.004  0.003  0.002  0.002  0.001   mean  0.003  spread  0.004
+            95 % interval half-width (direct fit of ln(sigma/P)):  0.0032  0.0022  0.0017  0.0012  0.0006  0.0004   smallest |da2| - half-width  0.0008
   gap017  : <b_P> =  1.402, <b_S> = -0.530, <b_P>-2 = -0.598, deviation =  0.068
             da2 per temperature:  0.022  0.023  0.018  0.019  0.019  0.019   mean  0.020  spread  0.005
+            95 % interval half-width (direct fit of ln(sigma/P)):  0.0134  0.0147  0.0129  0.0145  0.0128  0.0127   smallest |da2| - half-width  0.0049
   gap047  : <b_P> =  1.433, <b_S> = -0.376, <b_P>-2 = -0.567, deviation =  0.191
             da2 per temperature:  0.059  0.058  0.060  0.062  0.058  0.057   mean  0.059  spread  0.005
+            95 % interval half-width (direct fit of ln(sigma/P)):  0.0215  0.0235  0.0266  0.0238  0.0296  0.0267   smallest |da2| - half-width  0.0284
 
 ==============================================================================
 Competing models fitted on the same objective (least squares in ln y)
@@ -227,10 +230,10 @@ SaveLine output of the final FEM runs (0.1 mm node spacing)
   gap017  : |B|/Bmax at the inner edge 2.24, at the outer edge 1.36, minimum 0.68 at r = 21.8 mm, mid-width value 0.77
   gap047  : |B|/Bmax at the inner edge 3.53, at the outer edge 2.12, minimum 0.15 at r = 21.0 mm, mid-width value 0.18
   the ungapped profile against a 1/r reference: b(r_in)/b(r_out) = 1.561, r_out/r_in = 1.574
-  the identification controls the flux integral over a window enclosing
-  the cross-section divided by A0 = 1.00 cm2; with
+  the identification controls hypot(sum|Re B|, sum|Im B|) over a window
+  around the cross-section divided by A0 = 1.00 cm2; with
   A_geom = 0.90 cm2 the cross-section average of
-  |B| is 1.10 Bmax, verified on the stored 3-D field of the 0.47 mm case
+  |B| is 1.15 to 1.27 Bmax, depending on the field (docs, section 5.3)
 
 ==============================================================================
 Uncertainty budget of sigma_eff, JCGM 100:2008 (GUM)
@@ -242,13 +245,19 @@ Uncertainty budget of sigma_eff, JCGM 100:2008 (GUM)
   combined standard uncertainty     4.36 % (k = 1)
   expanded uncertainty              8.71 % (k = 2)
   upper bound under linear summation   9.9 %
+  These values hold where the loss is proportional to sigma_eff at fixed
+  flux density (unshielded limit, s = 1). Elsewhere the uncertainty of
+  sigma_eff is that of the loss divided by s = d ln(P/B^2) / d ln(sigma_eff);
+  s and the budget at every point are in permeability_sensitivity_report.txt
+  and uncertainty_by_point.csv.
 
 ==============================================================================
 Penetration depth at 20 kHz and the observed surface layer
 ------------------------------------------------------------------------------
-  full    : mu_r =   59883 at Bmax, sigma_eff(20 kHz, 120 C) =   50.4 S/m, delta = 2.05 mm
-  gap017  : mu_r =   59883 at Bmax, sigma_eff(20 kHz, 120 C) =  170.9 S/m, delta = 1.11 mm, |B| falls to 1/e of the edge value by 3.6 mm
-  gap047  : mu_r =   45276 at Bmax, sigma_eff(20 kHz, 120 C) =  648.3 S/m, delta = 0.66 mm, |B| falls to 1/e of the edge value by 1.3 mm
+  permeability used by the solver: initial slope of HB, mu_r = 16459
+  full    : sigma_eff(20 kHz, 120 C) =   50.4 S/m, delta = 3.91 mm (with the amplitude permeability 59883 at Bmax it would be 2.05 mm)
+  gap017  : sigma_eff(20 kHz, 120 C) =  170.9 S/m, delta = 2.12 mm (with the amplitude permeability 59883 at Bmax it would be 1.11 mm), |B| falls to 1/e of the edge value by 3.6 mm
+  gap047  : sigma_eff(20 kHz, 120 C) =  648.3 S/m, delta = 1.09 mm (with the amplitude permeability 45276 at Bmax it would be 0.66 mm), |B| falls to 1/e of the edge value by 1.3 mm
   largest element edge in the core: 0.50 mm (maxh of pierscien01.geo)
 
 ==============================================================================

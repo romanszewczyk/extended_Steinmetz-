@@ -1,6 +1,6 @@
 """
-Complete statistical analysis of the measured losses and the identified
-effective conductivity.
+Statistical analysis of the measured losses and the identified effective
+conductivity.
 
 Reads the data from core_data.py, fits every model, runs the consistency
 and robustness checks, and writes
@@ -30,10 +30,10 @@ from scipy import stats
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
+from paths import CASE, CASE_SUPERSEDED, FEM, RESULTS         # noqa: E402
 from core_data import CORES, F, GEOM, T                       # noqa: E402
 from loglog_fit import a2_difference_test, summary_row        # noqa: E402
 from loss_models import LOSS_MODELS, SIGMA_MODELS, fit_family  # noqa: E402
-from paths import CASE, CASE_SUPERSEDED, FEM, RESULTS         # noqa: E402
 
 OUT = RESULTS
 OUT.mkdir(exist_ok=True)
@@ -71,7 +71,7 @@ for qty, _ in QTY:
             rows[(qty, core, j)] = r
 
 say("=" * 78)
-say("EXTENDED STEINMETZ ANALYSIS -- full numerical report")
+say("EXTENDED STEINMETZ ANALYSIS: full numerical report")
 say("=" * 78)
 say(f"grid: {len(F)} frequencies {F[0]:.0f}-{F[-1]:.0f} Hz, "
     f"{len(T)} temperatures {T[0]:.0f}-{T[-1]:.0f} C, "
@@ -147,6 +147,7 @@ say("  P = k sigma f^2 B^2 implies b_S = b_P - 2, a1(S) = a1(P) - 2 and")
 say("  a2(S) = a2(P) exactly, so da2 = a2(S) - a2(P) measures the part of")
 say("  the curvature that the mapping does not produce by itself.")
 da2 = {}
+da2_ci = {}
 for core in ORDER:
     bP = np.mean([rows[("P", core, j)]["b_lin"] for j in range(len(T))])
     bS = np.mean([rows[("S", core, j)]["b_lin"] for j in range(len(T))])
@@ -158,6 +159,13 @@ for core in ORDER:
     say(f"            da2 per temperature: "
         + " ".join(f"{v:6.3f}" for v in d)
         + f"   mean {d.mean():6.3f}  spread {d.max()-d.min():6.3f}")
+    ci = np.array([summary_row(F, CORES[core]["S"][:, j]
+                               / CORES[core]["P"][:, j])["a2_ci"]
+                   for j in range(len(T))])
+    da2_ci[core] = ci
+    say(f"            95 % interval half-width (direct fit of ln(sigma/P)): "
+        + " ".join(f"{v:7.4f}" for v in ci)
+        + f"   smallest |da2| - half-width {np.min(np.abs(d) - ci):7.4f}")
 
 # ------------------------------------------------ competing physical models
 say("\n" + "=" * 78)
@@ -358,10 +366,10 @@ if "full" in profiles:
     r, b = profiles["full"]
     say(f"  the ungapped profile against a 1/r reference: "
         f"b(r_in)/b(r_out) = {b[0]/b[-1]:.3f}, r_out/r_in = {r[-1]/r[0]:.3f}")
-say("  the identification controls the flux integral over a window enclosing")
-say(f"  the cross-section divided by A0 = {GEOM['area_ref_cm2']:.2f} cm2; with")
+say("  the identification controls hypot(sum|Re B|, sum|Im B|) over a window")
+say(f"  around the cross-section divided by A0 = {GEOM['area_ref_cm2']:.2f} cm2; with")
 say(f"  A_geom = {GEOM['area_geom_cm2']:.2f} cm2 the cross-section average of")
-say("  |B| is 1.10 Bmax, verified on the stored 3-D field of the 0.47 mm case")
+say("  |B| is 1.15 to 1.27 Bmax, depending on the field (docs, section 5.3)")
 
 # --------------------------------------------------- uncertainty budget
 say("\n" + "=" * 78)
@@ -375,6 +383,11 @@ say(f"  combined standard uncertainty    {U_C:5.2f} % (k = 1)")
 say(f"  expanded uncertainty             {2*U_C:5.2f} % (k = 2)")
 say(f"  upper bound under linear summation "
     f"{U_MEAS + 2.0 + 4.0 + 0.4:5.1f} %")
+say("  These values hold where the loss is proportional to sigma_eff at fixed")
+say("  flux density (unshielded limit, s = 1). Elsewhere the uncertainty of")
+say("  sigma_eff is that of the loss divided by s = d ln(P/B^2) / d ln(sigma_eff);")
+say("  s and the budget at every point are in permeability_sensitivity_report.txt")
+say("  and uncertainty_by_point.csv.")
 
 # ------------------------------------------------- penetration depth check
 say("\n" + "=" * 78)
@@ -382,14 +395,22 @@ say("Penetration depth at 20 kHz and the observed surface layer")
 say("-" * 78)
 hb = np.loadtxt(CASE["full"] / "HB")
 mu0 = 4e-7 * np.pi
+# the solver ran one nonlinear iteration from zero field, so the core took
+# the initial slope of the H-B curve; the amplitude permeability at Bmax is
+# printed for comparison
+mu_s = hb[1, 0] / hb[1, 1]
+say(f"  permeability used by the solver: initial slope of HB, mu_r = "
+    f"{mu_s/mu0:.0f}")
 for core in ORDER:
     bmax = CORES[core]["B"]
     h_at_b = float(np.interp(bmax, hb[:, 0], hb[:, 1]))
     mu = bmax / h_at_b
     sig = CORES[core]["S"][-1, -1]
-    delta = np.sqrt(2.0 / (2 * np.pi * F[-1] * mu * sig))
-    line = (f"  {core:8s}: mu_r = {mu/mu0:7.0f} at Bmax, sigma_eff(20 kHz, "
-            f"120 C) = {sig:6.1f} S/m, delta = {delta*1e3:.2f} mm")
+    delta = np.sqrt(2.0 / (2 * np.pi * F[-1] * mu_s * sig))
+    delta_a = np.sqrt(2.0 / (2 * np.pi * F[-1] * mu * sig))
+    line = (f"  {core:8s}: sigma_eff(20 kHz, 120 C) = {sig:6.1f} S/m, "
+            f"delta = {delta*1e3:.2f} mm (with the amplitude permeability "
+            f"{mu/mu0:.0f} at Bmax it would be {delta_a*1e3:.2f} mm)")
     if core in profiles:
         r, b = profiles[core]
         thr = b[0] / np.e
@@ -454,10 +475,10 @@ for core in ORDER:
             core, f"{CORES[core]['gap_mm']}", f"{temp:.0f}",
             f"{a2P:.6g}", f"{rows[('P', core, j)]['a2_ci']:.6g}",
             f"{a2S:.6g}", f"{rows[('S', core, j)]['a2_ci']:.6g}",
-            f"{a2S - a2P:.6g}"]))
+            f"{a2S - a2P:.6g}", f"{da2_ci[core][j]:.6g}"]))
 write_csv("curvature_excess.csv",
           "core,gap_mm,T_C,a2_P,a2_P_ci95,a2_sigma,a2_sigma_ci95,"
-          "curvature_excess", lines)
+          "curvature_excess,curvature_excess_ci95", lines)
 
 # where sigma_eff turns and by how much it rises again
 lines = []

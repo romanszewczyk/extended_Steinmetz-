@@ -1,0 +1,95 @@
+==============================================================================
+DERIVED QUANTITIES AND CHECKS
+==============================================================================
+
+1. Losses per unit volume, V_e = 0.72 cm^2 x 125.66 mm = 9.048 cm^3
+  ln(1/V_e) = 11.613: added to the constant term of a log-log fit in W, it gives the fit in W/m^3
+  full    : 33.16 to 1.547e+05 W/m^3
+  gap017  : 35.34 to 1.995e+05 W/m^3
+  gap047  : 11.19 to 9.005e+04 W/m^3
+
+2. Change of the loss between neighbouring temperatures
+  full    : 0 of 35 steps rise; 0 rise by more than 3.5 %
+            20 -> 120 C: -56.5 to -45.5 % over the band, -50.0 to -45.5 % from 1 kHz
+  gap017  : 8 of 35 steps rise; 1 rise by more than 3.5 %: 50 Hz 80->100 C (+12.2 %)
+            the other rises are at most 0.86 %
+            20 -> 120 C: -36.0 to -8.3 % over the band, -17.6 to -8.3 % from 1 kHz
+  gap047  : 3 of 35 steps rise; 2 rise by more than 3.5 %: 50 Hz 40->60 C (+12.9 %), 50 Hz 100->120 C (+61.9 %)
+            the other rises are at most 0.41 %
+            20 -> 120 C: -35.3 to -10.8 % over the band, -26.1 to -10.8 % from 1 kHz
+
+3. a2 of the losses against the smallest a2 that a mixture of hysteresis, excess and classical eddy-current terms allows
+   For P = sum P_i, P_i ~ f^n_i: n_eff = sum w_i n_i and a2 = Var_w(n_i)/2 with w_i = P_i / P.
+  full        20 C: n_eff 1.187 to 1.354, smallest mixture a2 0.0258, fitted a2 0.0139
+  full        40 C: n_eff 1.202 to 1.334, smallest mixture a2 0.0276, fitted a2 0.0110
+  full        60 C: n_eff 1.216 to 1.334, smallest mixture a2 0.0277, fitted a2 0.0098
+  full        80 C: n_eff 1.247 to 1.334, smallest mixture a2 0.0277, fitted a2 0.0072
+  full       100 C: n_eff 1.242 to 1.343, smallest mixture a2 0.0269, fitted a2 0.0084
+  full       120 C: n_eff 1.283 to 1.313, smallest mixture a2 0.0292, fitted a2 0.0025
+  gap017      20 C: n_eff 1.208 to 1.498, smallest mixture a2 0.0004, fitted a2 0.0242
+  gap017      40 C: n_eff 1.285 to 1.483, smallest mixture a2 0.0039, fitted a2 0.0166
+  gap017      60 C: n_eff 1.336 to 1.483, smallest mixture a2 0.0039, fitted a2 0.0123
+  gap017      80 C: n_eff 1.365 to 1.481, smallest mixture a2 0.0043, fitted a2 0.0097
+  gap017     100 C: n_eff 1.308 to 1.498, smallest mixture a2 0.0002, fitted a2 0.0159
+  gap017     120 C: n_eff 1.314 to 1.513, smallest mixture a2 0.0006, fitted a2 0.0167
+  gap047      20 C: n_eff 0.958 to 1.779, smallest mixture a2 n/a (n_eff outside [1, 2]), fitted a2 0.0685
+  gap047      40 C: n_eff 0.976 to 1.800, smallest mixture a2 n/a (n_eff outside [1, 2]), fitted a2 0.0688
+  gap047      60 C: n_eff 0.871 to 1.869, smallest mixture a2 n/a (n_eff outside [1, 2]), fitted a2 0.0833
+  gap047      80 C: n_eff 1.080 to 1.800, smallest mixture a2 0.0028, fitted a2 0.0601
+  gap047     100 C: n_eff 1.227 to 1.773, smallest mixture a2 0.0000, fitted a2 0.0455
+  gap047     120 C: n_eff 0.964 to 1.887, smallest mixture a2 n/a (n_eff outside [1, 2]), fitted a2 0.0770
+
+4. Effective permeability from the gap reluctance, mu_eff = l_m / g
+  gap017  : g = 0.34 mm, l_m/g = 370; in series with the core at mu_r = 16459: 361, at mu_r = 59883: 367
+  gap047  : g = 0.94 mm, l_m/g = 134; in series with the core at mu_r = 16459: 133, at mu_r = 45276: 133
+
+5. Entries of the loss matrices that repeat at another temperature
+  full    : 500 Hz, 20 and 40 C both 0.011 W
+  gap017  : 15000 Hz, 100 and 120 C both 1.012 W
+  gap017  : 20000 Hz, 100 and 120 C both 1.6054 W
+  The ungapped-core losses carry two significant figures, so repeats there are expected;
+  a repeat of a five-figure value is worth checking against the instrument records.
+
+6. Permeability used by the field solver
+  full    : 'Nonlinear System Max Iterations' not set (solver default 1)
+  gap017  : 'Nonlinear System Max Iterations' not set (solver default 1)
+  gap047  : 'Nonlinear System Max Iterations' not set (solver default 1)
+  One nonlinear iteration starting from zero field evaluates the H-B curve at |B| -> 0,
+  so the core takes the initial slope of the curve, mu_r = 16459, at every operating point.
+  full    : 20 kHz penetration depth with mu_r = 16459: 2.62 to 3.91 mm (amplitude permeability 59883 at 0.2 T would give 1.38 to 2.05 mm)
+  gap017  : 20 kHz penetration depth with mu_r = 16459: 1.94 to 2.12 mm (amplitude permeability 59883 at 0.2 T would give 1.01 to 1.11 mm)
+  gap047  : 20 kHz penetration depth with mu_r = 16459: 0.98 to 1.09 mm (amplitude permeability 45276 at 0.1 T would give 0.59 to 0.66 mm)
+
+7. Upper bound of the classical eddy-current share of the 50 Hz loss
+  A classical eddy-current loss grows as f^2; if it made up the whole measured loss at
+  20 kHz it would be P(20 kHz) / (20 kHz / 50 Hz)^2 at 50 Hz, the bound below in
+  percent of the measured 50 Hz loss.
+  full    : 1.25 to 1.46 % over the six temperatures
+  gap017  : 2.13 to 3.35 % over the six temperatures
+  gap047  : 2.02 to 4.59 % over the six temperatures
+
+8. Exponent of the losses between neighbouring frequencies
+  full    :     50 to    500 Hz  1.20 to 1.28 (mean 1.24)
+  full    :    500 to   1000 Hz  1.24 to 1.35 (mean 1.29)
+  full    :   1000 to   5000 Hz  1.28 to 1.35 (mean 1.32)
+  full    :   5000 to  10000 Hz  1.27 to 1.32 (mean 1.29)
+  full    :  10000 to  15000 Hz  1.24 to 1.30 (mean 1.27)
+  full    :  15000 to  20000 Hz  1.30 to 1.46 (mean 1.37)
+  gap017  :     50 to    500 Hz  1.27 to 1.39 (mean 1.34)
+  gap017  :    500 to   1000 Hz  1.33 to 1.49 (mean 1.40)
+  gap017  :   1000 to   5000 Hz  1.39 to 1.45 (mean 1.42)
+  gap017  :   5000 to  10000 Hz  1.45 to 1.49 (mean 1.46)
+  gap017  :  10000 to  15000 Hz  1.32 to 1.48 (mean 1.39)
+  gap017  :  15000 to  20000 Hz  1.48 to 1.84 (mean 1.68)
+  gap047  :     50 to    500 Hz  0.98 to 1.27 (mean 1.10)
+  gap047  :    500 to   1000 Hz  1.42 to 1.63 (mean 1.53)
+  gap047  :   1000 to   5000 Hz  1.57 to 1.68 (mean 1.62)
+  gap047  :   5000 to  10000 Hz  1.52 to 1.60 (mean 1.56)
+  gap047  :  10000 to  15000 Hz  1.39 to 1.51 (mean 1.43)
+  gap047  :  15000 to  20000 Hz  1.74 to 1.82 (mean 1.79)
+  largest of all 108 exponents: 1.841; P/f^2 falls between all neighbouring
+  frequencies of all 18 data sets
+  loss at 15 kHz against the line through 10 and 20 kHz (log axes), percent:
+  full    :  -3.2  -2.1  -2.9  -0.1  -0.5  -1.1
+  gap017  :  -5.5  -0.1  -7.9  -7.7  -3.2  -3.2
+  gap047  :  -5.3  -3.9  -6.7  -6.6  -6.7  -5.5

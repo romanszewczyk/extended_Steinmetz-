@@ -3,9 +3,13 @@ title: >-
   Power losses and effective conductivity of a nanocrystalline ribbon
   toroidal core with symmetrical air gaps: data and analysis code
 message: >-
-  If you use these data or this code, please cite the archived release
-  listed under identifiers.
+  If you use these data or this code, please cite the Zenodo record by its
+  concept DOI, 10.5281/zenodo.22050196, which resolves to the latest
+  version. Version 1.0 is 10.5281/zenodo.22050197.
 type: dataset
+version: "1.1"
+date-released: 2026-11-23
+doi: 10.5281/zenodo.22050196
 abstract: >-
   Core losses of one FINEMET-type nanocrystalline ribbon toroidal core,
   measured from 50 Hz to 20 kHz at six temperatures between 20 and 120 C in
@@ -15,8 +19,9 @@ abstract: >-
   measured loss; the tuned scalar is the effective conductivity of the
   homogenised core material. The repository holds the measured losses, the
   identified conductivities, the finite-element cases that produced them,
-  and the analysis code that fits and compares four descriptions of their
-  frequency dependence.
+  the identification repeated with other core permeabilities and with the
+  flux amplitude as the controlled quantity, and the analysis code that
+  fits and compares four descriptions of their frequency dependence.
 authors:
   - given-names: Roman
     family-names: Szewczyk
@@ -34,19 +39,18 @@ authors:
   - given-names: Marcin
     family-names: Polak
     affiliation: Łukasiewicz Research Network - Institute of Non-ferrous Metals
-  - given-names: Adrian
-    family-names: Radoń
-    affiliation: Łukasiewicz Research Network - Institute of Non-ferrous Metals
   - given-names: Aleksandra
     family-names: Kolano-Burian
     affiliation: Łukasiewicz Research Network - Institute of Non-ferrous Metals
 license: MIT
 identifiers:
   - type: doi
-    value: 10.5281/zenodo.22050197
+    value: 10.5281/zenodo.22050196
     description: >-
-      Archived release of this repository. XXXXXXX is a placeholder; replace
-      it with the identifier issued when the archive is deposited.
+      Concept DOI of the Zenodo record; resolves to the latest version.
+  - type: doi
+    value: 10.5281/zenodo.22050197
+    description: Version 1.0 of the Zenodo record.
 keywords:
   - nanocrystalline alloys
   - soft magnetic materials
